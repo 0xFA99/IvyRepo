@@ -1,0 +1,14 @@
+#!/bin/sh -e
+# Build script for file (LFS 12.3)
+# $1 = staging directory (DESTDIR)
+# $2 = package version
+
+./configure \
+    --prefix=/usr \
+    --enable-zlib \
+    --disable-bzlib \
+    --disable-xzlib \
+    --disable-zstdlib \
+    --disable-lzlib
+make
+make DESTDIR="$1" install

@@ -1,0 +1,11 @@
+#!/bin/sh -e
+# Build script for zlib
+# $1 = staging directory (DESTDIR)
+# $2 = package version
+
+./configure --prefix=/usr
+make
+make DESTDIR="$1" install
+
+# Hapus static library sesuai panduan LFS 12.3
+rm -f "$1/usr/lib/libz.a"
