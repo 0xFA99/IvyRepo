@@ -1,0 +1,5 @@
+#!/bin/sh -e
+./configure --prefix=/usr
+make
+make DESTDIR="$1" install
+rm -rf "$1/usr/share/doc" "$1/usr/share/man" "$1/usr/share/info"
