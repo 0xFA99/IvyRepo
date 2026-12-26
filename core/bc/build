@@ -1,0 +1,5 @@
+#!/bin/sh -e
+CC="${CC:-gcc}" ./configure --prefix=/usr -G -O3 -r
+make
+make DESTDIR="$1" install
+rm -rf "$1/usr/share/man"
