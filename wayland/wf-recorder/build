@@ -1,0 +1,11 @@
+#!/bin/sh -e
+meson setup build \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --buildtype=release \
+    -D pulse=disabled \
+    -D pipewire=enabled \
+    -D default_audio_backend=pipewire
+ninja -C build
+DESTDIR="$1" ninja -C build install
+rm -rf "$1/usr/share/man" "$1/usr/share/fish"

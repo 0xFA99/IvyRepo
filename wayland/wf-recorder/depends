@@ -1,0 +1,7 @@
+# ffmpeg
+# wayland
+# libdrm
+# mesa
+# pipewire
+wayland-protocols make
+# meson make
