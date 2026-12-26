@@ -1,0 +1,12 @@
+#!/bin/sh -e
+meson setup build \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --buildtype=release \
+    -D libseat-logind=elogind \
+    -D libseat-seatd=enabled \
+    -D server=enabled \
+    -D examples=disabled \
+    -D man-pages=disabled
+ninja -C build
+DESTDIR="$1" ninja -C build install
