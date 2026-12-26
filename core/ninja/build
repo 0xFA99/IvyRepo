@@ -1,0 +1,3 @@
+#!/bin/sh -e
+python3 configure.py --bootstrap --verbose
+install -Dm755 ninja "$1/usr/bin/ninja"
