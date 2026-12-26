@@ -1,0 +1,21 @@
+#!/bin/sh -e
+cmake -B build \
+    -D CMAKE_INSTALL_PREFIX=/usr \
+    -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_FLASHFETCH=OFF \
+    -D BUILD_TESTS=OFF \
+    -D ENABLE_VULKAN=OFF \
+    -D ENABLE_XCB_RANDR=OFF \
+    -D ENABLE_XRANDR=OFF \
+    -D ENABLE_GLX=OFF \
+    -D ENABLE_PULSE=OFF \
+    -D ENABLE_RPM=OFF \
+    -D ENABLE_SQLITE3=OFF \
+    -D ENABLE_IMAGEMAGICK7=OFF \
+    -D ENABLE_IMAGEMAGICK6=OFF \
+    -D ENABLE_CHAFA=OFF \
+    -D ENABLE_DIRECTX_HEADERS=OFF
+cmake --build build
+DESTDIR="$1" cmake --install build
+rm -rf "$1/usr/share/doc" "$1/usr/share/man" "$1/usr/share/licenses" \
+       "$1/usr/share/fish" "$1/usr/share/zsh"
