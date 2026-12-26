@@ -1,0 +1,5 @@
+xz
+zlib
+zstd
+# openssl
+meson make
