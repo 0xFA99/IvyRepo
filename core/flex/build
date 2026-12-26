@@ -1,0 +1,9 @@
+#!/bin/sh -e
+./configure \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --disable-static
+make
+make DESTDIR="$1" install
+ln -sfv flex "$1/usr/bin/lex"
+rm -rf "$1/usr/share/doc" "$1/usr/share/man" "$1/usr/share/info"
