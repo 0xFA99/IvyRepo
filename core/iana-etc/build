@@ -1,0 +1,3 @@
+#!/bin/sh -e
+mkdir -p "$1/etc"
+cp -v services protocols "$1/etc/"
