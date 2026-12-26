@@ -1,0 +1,38 @@
+#!/bin/sh -e
+# Fix missing timespec.h include in Mesa 24.3.4 with wayland >= 1.24
+if ! grep -q 'util/timespec.h' src/loader/loader_wayland_helper.c; then
+    sed -i '/#include "loader_wayland_helper.h"/a #include "util/timespec.h"' \
+        src/loader/loader_wayland_helper.c
+fi
+
+meson setup build \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --sysconfdir=/etc \
+    --buildtype=release \
+    -D b_ndebug=true \
+    -D platforms=wayland \
+    -D gallium-drivers=crocus \
+    -D vulkan-drivers=[] \
+    -D glx=disabled \
+    -D opengl=false \
+    -D gles1=enabled \
+    -D gles2=enabled \
+    -D egl=enabled \
+    -D gbm=enabled \
+    -D llvm=disabled \
+    -D gallium-va=disabled \
+    -D gallium-vdpau=disabled \
+    -D gallium-xa=disabled \
+    -D gallium-nine=false \
+    -D gallium-opencl=disabled \
+    -D gallium-rusticl=false \
+    -D osmesa=false \
+    -D video-codecs=[] \
+    -D valgrind=disabled \
+    -D libunwind=disabled \
+    -D lmsensors=disabled \
+    -D zstd=enabled \
+    -D xmlconfig=enabled
+ninja -C build
+DESTDIR="$1" ninja -C build install

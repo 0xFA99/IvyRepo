@@ -1,0 +1,9 @@
+wayland
+libdrm
+expat
+zlib
+zstd
+wayland-protocols make
+bison make
+flex make
+meson make
