@@ -1,0 +1,6 @@
+#!/bin/sh -e
+make prefix=/usr HAVE_ZLIB=1 HAVE_LZ4=1 HAVE_LZMA=1
+make prefix=/usr DESTDIR="$1" install
+rm -f "$1/usr/lib/libzstd.a"
+
+rm -rf "$1/usr/share/doc" "$1/usr/share/man" "$1/usr/share/info"
