@@ -1,0 +1,10 @@
+fontconfig
+freetype
+harfbuzz
+libxkbcommon
+pixman
+wayland
+# fcft (meson subproject)
+# tllist (meson subproject)
+wayland-protocols make
+meson make
