@@ -1,0 +1,14 @@
+#!/bin/sh -e
+meson setup build \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --libexecdir=/usr/libexec \
+    --buildtype=release \
+    -D debug-gui=false \
+    -D tests=false \
+    -D documentation=false \
+    -D libwacom=false \
+    -D zshcompletiondir=no
+ninja -C build
+DESTDIR="$1" ninja -C build install
+rm -rf "$1/usr/share/man"
