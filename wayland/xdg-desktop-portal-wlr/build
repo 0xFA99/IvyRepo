@@ -1,0 +1,11 @@
+#!/bin/sh -e
+meson setup build \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --libexecdir=/usr/libexec \
+    --buildtype=release \
+    -D sd-bus-provider=libelogind \
+    -D systemd=disabled \
+    -D man-pages=disabled
+ninja -C build
+DESTDIR="$1" ninja -C build install

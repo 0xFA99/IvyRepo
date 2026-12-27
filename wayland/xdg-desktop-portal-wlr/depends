@@ -1,0 +1,9 @@
+xdg-desktop-portal
+inih
+wayland
+libdrm
+mesa
+# pipewire
+# elogind
+wayland-protocols make
+meson make
