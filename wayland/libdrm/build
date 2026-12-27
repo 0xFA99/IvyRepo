@@ -1,0 +1,22 @@
+#!/bin/sh -e
+meson setup build \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --buildtype=release \
+    -D intel=enabled \
+    -D amdgpu=disabled \
+    -D radeon=disabled \
+    -D nouveau=disabled \
+    -D vmwgfx=disabled \
+    -D freedreno=disabled \
+    -D vc4=disabled \
+    -D etnaviv=disabled \
+    -D exynos=disabled \
+    -D omap=disabled \
+    -D tegra=disabled \
+    -D cairo-tests=disabled \
+    -D man-pages=disabled \
+    -D valgrind=disabled \
+    -D tests=false
+ninja -C build
+DESTDIR="$1" ninja -C build install
