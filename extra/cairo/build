@@ -1,0 +1,19 @@
+#!/bin/sh -e
+meson setup build \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --buildtype=release \
+    -D xlib=disabled \
+    -D xcb=disabled \
+    -D xlib-xcb=disabled \
+    -D tee=enabled \
+    -D fontconfig=enabled \
+    -D freetype=enabled \
+    -D png=enabled \
+    -D zlib=enabled \
+    -D glib=enabled \
+    -D tests=disabled \
+    -D spectre=disabled \
+    -D gtk_doc=false
+ninja -C build
+DESTDIR="$1" ninja -C build install
