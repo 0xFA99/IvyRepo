@@ -1,0 +1,17 @@
+#!/bin/sh -e
+./configure \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --disable-static \
+    --with-openssl \
+    --with-nghttp2 \
+    --with-zstd \
+    --with-zlib \
+    --enable-threaded-resolver \
+    --with-ca-path=/etc/ssl/certs \
+    --without-libpsl \
+    --disable-docs \
+    --disable-manual
+make
+make DESTDIR="$1" install
+rm -rf "$1/usr/share/man" "$1/usr/share/fish" "$1/usr/share/zsh"
