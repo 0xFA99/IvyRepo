@@ -1,0 +1,16 @@
+#!/bin/sh -e
+meson setup build \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --sbindir=/usr/sbin \
+    --sysconfdir=/etc \
+    --buildtype=release \
+    -D utils=true \
+    -D examples=false \
+    -D tests=false \
+    -D useroot=false \
+    -D initscriptdir="" \
+    -D udevrulesdir=/usr/lib/udev/rules.d
+ninja -C build
+DESTDIR="$1" ninja -C build install
+rm -rf "$1/usr/share/man" "$1/etc/init.d"
