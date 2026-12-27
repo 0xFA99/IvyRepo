@@ -1,0 +1,5 @@
+zlib
+libpng
+# bzip2
+# harfbuzz (circular bootstrap)
+meson make
