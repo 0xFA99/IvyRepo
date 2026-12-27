@@ -1,0 +1,9 @@
+#!/bin/sh -e
+meson setup build \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --buildtype=release \
+    -D distro_install=true \
+    -D with_INIReader=false
+ninja -C build
+DESTDIR="$1" ninja -C build install
