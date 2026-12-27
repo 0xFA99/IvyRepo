@@ -1,0 +1,23 @@
+#!/bin/sh -e
+meson setup build \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --libexecdir=/usr/libexec \
+    --sysconfdir=/etc \
+    --localstatedir=/var \
+    --buildtype=release \
+    -D x11_autolaunch=disabled \
+    -D systemd=disabled \
+    -D selinux=disabled \
+    -D apparmor=disabled \
+    -D doxygen_docs=disabled \
+    -D xml_docs=disabled \
+    -D ducktype_docs=disabled \
+    -D modular_tests=disabled \
+    -D installed_tests=false \
+    -D dbus_user=messagebus \
+    -D system_pid_file=/run/dbus/pid \
+    -D system_socket=/run/dbus/system_bus_socket
+ninja -C build
+DESTDIR="$1" ninja -C build install
+rm -rf "$1/usr/share/doc" "$1/usr/share/man" "$1/var/run"
