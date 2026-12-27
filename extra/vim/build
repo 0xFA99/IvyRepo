@@ -1,0 +1,13 @@
+#!/bin/sh -e
+echo '#define SYS_VIMRC_FILE "/etc/vimrc"' >> src/feature.h
+./configure \
+    --prefix=/usr \
+    --enable-multibyte \
+    --with-tlib=ncursesw \
+    --enable-gui=no \
+    --without-x \
+    --disable-gpm
+make
+make DESTDIR="$1" install
+ln -sfv vim "$1/usr/bin/vi"
+rm -rf "$1/usr/share/man" "$1/usr/share/icons" "$1/usr/share/applications"
