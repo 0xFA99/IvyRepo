@@ -1,0 +1,10 @@
+#!/bin/sh -e
+./configure \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --without-bash-malloc \
+    --with-installed-readline
+make
+make DESTDIR="$1" install
+ln -sfv bash "$1/usr/bin/sh"
+rm -rf "$1/usr/share/doc" "$1/usr/share/man" "$1/usr/share/info"
