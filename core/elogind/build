@@ -1,0 +1,22 @@
+#!/bin/sh -e
+meson setup build \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --libexecdir=/usr/libexec \
+    --sysconfdir=/etc \
+    --localstatedir=/var \
+    --buildtype=release \
+    -D man=disabled \
+    -D html=disabled \
+    -D tests=false \
+    -D cgroup-controller=elogind \
+    -D default-hierarchy=unified \
+    -D dev-kvm-mode=0660 \
+    -D dbuspolicydir=/etc/dbus-1/system.d \
+    -D pamlibdir=/usr/lib/security \
+    -D docdir=/usr/share/doc/elogind
+ninja -C build
+DESTDIR="$1" ninja -C build install
+ln -sfv libelogind.pc "$1/usr/lib/pkgconfig/libsystemd.pc"
+ln -sfvn elogind "$1/usr/include/systemd"
+rm -rf "$1/usr/share/doc" "$1/usr/share/man" "$1/usr/share/zsh"

@@ -1,0 +1,7 @@
+libcap
+acl
+dbus
+# linux-pam
+# udev
+gperf make
+meson make
