@@ -1,0 +1,17 @@
+#!/bin/sh -e
+meson setup build \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --sysconfdir=/etc \
+    --buildtype=release \
+    -D system-lua=false \
+    -D elogind=enabled \
+    -D systemd=disabled \
+    -D systemd-system-service=false \
+    -D systemd-user-service=false \
+    -D doc=disabled \
+    -D introspection=disabled \
+    -D tests=false
+ninja -C build
+DESTDIR="$1" ninja -C build install
+rm -rf "$1/usr/share/doc" "$1/usr/share/man"
