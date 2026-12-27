@@ -1,0 +1,12 @@
+#!/bin/sh -e
+meson setup build \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --buildtype=release \
+    -D introspection=disabled \
+    -D documentation=disabled \
+    -D man=false \
+    -D tests=false \
+    -D nls=disabled
+ninja -C build
+DESTDIR="$1" ninja -C build install
