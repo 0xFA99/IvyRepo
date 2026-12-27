@@ -1,0 +1,4 @@
+libva
+libdrm
+wayland
+meson make

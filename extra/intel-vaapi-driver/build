@@ -1,0 +1,11 @@
+#!/bin/sh -e
+meson setup build \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --buildtype=release \
+    -D driverdir=/usr/lib/dri \
+    -D with_x11=no \
+    -D with_wayland=yes \
+    -D enable_hybrid_codec=false
+ninja -C build
+DESTDIR="$1" ninja -C build install
