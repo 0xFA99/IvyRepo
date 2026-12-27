@@ -1,0 +1,23 @@
+#!/bin/sh -e
+./configure \
+    --bindir=/usr/bin \
+    --libdir=/usr/lib \
+    --runstatedir=/run \
+    --sbindir=/usr/sbin \
+    --disable-chfn-chsh \
+    --disable-login \
+    --disable-nologin \
+    --disable-su \
+    --disable-setpriv \
+    --disable-runuser \
+    --disable-pylibmount \
+    --disable-liblastlog2 \
+    --disable-makeinstall-chown \
+    --disable-static \
+    --without-python \
+    --without-systemd \
+    --without-systemdsystemunitdir \
+    ADJTIME_PATH=/var/lib/hwclock/adjtime
+make
+make DESTDIR="$1" install
+rm -rf "$1/usr/share/doc" "$1/usr/share/man"

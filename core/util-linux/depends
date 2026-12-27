@@ -1,0 +1,5 @@
+ncurses
+readline
+zlib
+libxcrypt
+libcap
