@@ -1,0 +1,18 @@
+#!/bin/sh -e
+rmdir subprojects/gvdb 2>/dev/null || true
+meson setup build \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --libexecdir=/usr/libexec \
+    --sysconfdir=/etc \
+    --buildtype=release \
+    -D introspection=enabled \
+    -D documentation=false \
+    -D man-pages=disabled \
+    -D tests=false \
+    -D installed_tests=false \
+    -D selinux=disabled \
+    -D sysprof=disabled
+ninja -C build
+DESTDIR="$1" ninja -C build install
+rm -rf "$1/usr/share/doc" "$1/usr/share/man"

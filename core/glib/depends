@@ -1,0 +1,5 @@
+libffi
+pcre2
+zlib
+# util-linux
+meson make
