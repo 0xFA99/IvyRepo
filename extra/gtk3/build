@@ -1,0 +1,21 @@
+#!/bin/sh -e
+meson setup build \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --sysconfdir=/etc \
+    --buildtype=release \
+    -D wayland_backend=true \
+    -D x11_backend=false \
+    -D broadway_backend=false \
+    -D introspection=false \
+    -D demos=false \
+    -D examples=false \
+    -D tests=false \
+    -D installed_tests=false \
+    -D gtk_doc=false \
+    -D man=false \
+    -D colord=no \
+    -D print_backends=cups,file,lpr
+ninja -C build
+DESTDIR="$1" ninja -C build install
+rm -rf "$1/usr/share/doc" "$1/usr/share/man"

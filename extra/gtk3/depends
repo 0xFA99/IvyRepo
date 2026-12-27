@@ -1,0 +1,11 @@
+glib
+gdk-pixbuf
+cairo
+pango
+wayland
+libxkbcommon
+# libepoxy
+# at-spi2-core
+# gsettings-desktop-schemas
+wayland-protocols make
+meson make
