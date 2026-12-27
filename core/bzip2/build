@@ -1,0 +1,31 @@
+#!/bin/sh -e
+
+# Require staging dir ($1) and library version ($2)
+DESTDIR_DIR="${1:?missing destdir}"
+LIB_VER="${2:?missing lib version}"
+
+# Use relative symlinks during install
+sed -i 's@\(ln -s -f \)$(PREFIX)/bin/@\1@' Makefile
+
+# Build shared library first, then clean object files
+make -f Makefile-libbz2_so
+make clean
+
+# Build static tools and install into staged /usr
+make
+make PREFIX="$DESTDIR_DIR/usr" install
+
+# Install shared libraries and soname symlinks
+mkdir -p "$DESTDIR_DIR/usr/lib" "$DESTDIR_DIR/usr/bin"
+cp -av libbz2.so.* "$DESTDIR_DIR/usr/lib/"
+ln -sfv "libbz2.so.$LIB_VER" "$DESTDIR_DIR/usr/lib/libbz2.so"
+
+# Replace binary with shared-linked version and add symlinks
+cp -fv bzip2-shared "$DESTDIR_DIR/usr/bin/bzip2"
+for i in bzcat bunzip2; do
+    ln -sfv bzip2 "$DESTDIR_DIR/usr/bin/$i"
+done
+
+# Drop static lib and man pages
+rm -fv "$DESTDIR_DIR/usr/lib/libbz2.a"
+rm -rf "$DESTDIR_DIR/usr/man" "$DESTDIR_DIR/usr/share/man"
