@@ -1,0 +1,7 @@
+cairo
+fribidi
+harfbuzz
+freetype
+fontconfig
+# glib
+meson make
