@@ -1,0 +1,13 @@
+#!/bin/sh -e
+./configure \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --sysconfdir=/etc \
+    --localstatedir=/var \
+    --disable-docs \
+    --disable-static \
+    --disable-nls \
+    --disable-cache-build
+make
+make DESTDIR="$1" install
+rm -rf "$1/usr/share/doc" "$1/usr/share/man"
