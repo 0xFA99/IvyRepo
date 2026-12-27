@@ -1,0 +1,5 @@
+curl
+openssl
+expat
+zlib
+pcre2
