@@ -1,0 +1,14 @@
+#!/bin/sh -e
+meson setup build \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --buildtype=release \
+    -D backends=drm,libinput \
+    -D renderers=gles2 \
+    -D allocators=gbm \
+    -D session=enabled \
+    -D xwayland=disabled \
+    -D color-management=disabled \
+    -D examples=false
+ninja -C build
+DESTDIR="$1" ninja -C build install

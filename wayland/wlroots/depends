@@ -1,0 +1,11 @@
+wayland
+libdrm
+libxkbcommon
+pixman
+seatd
+libdisplay-info
+libinput
+# mesa
+# udev
+wayland-protocols make
+meson make
