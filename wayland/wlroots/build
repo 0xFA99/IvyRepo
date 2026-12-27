@@ -5,7 +5,7 @@ meson setup build \
     --buildtype=release \
     -D backends=drm,libinput \
     -D renderers=gles2 \
-    -D allocators=gbm \
+    -D allocators=gbm,udmabuf \
     -D session=enabled \
     -D xwayland=disabled \
     -D color-management=disabled \
