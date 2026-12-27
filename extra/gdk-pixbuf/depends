@@ -1,0 +1,4 @@
+glib
+libpng
+# shared-mime-info
+meson make
