@@ -1,0 +1,15 @@
+#!/bin/sh -e
+meson setup build \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --sysconfdir=/etc \
+    --buildtype=release \
+    -D tray=enabled \
+    -D sd-bus-provider=libelogind \
+    -D gdk-pixbuf=enabled \
+    -D man-pages=disabled \
+    -D fish-completions=false \
+    -D zsh-completions=false \
+    -D default-wallpaper=false
+ninja -C build
+DESTDIR="$1" ninja -C build install

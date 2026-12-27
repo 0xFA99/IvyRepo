@@ -1,0 +1,17 @@
+wlroots
+wayland
+libdrm
+libevdev
+libinput
+libxkbcommon
+pixman
+json-c
+pcre2
+# cairo
+# pango
+# glib
+# gdk-pixbuf
+# elogind
+# udev
+wayland-protocols make
+meson make
