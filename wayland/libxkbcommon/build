@@ -1,0 +1,13 @@
+#!/bin/sh -e
+meson setup build \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --buildtype=release \
+    -D enable-x11=false \
+    -D enable-wayland=true \
+    -D enable-docs=false \
+    -D enable-xkbregistry=true \
+    -D enable-bash-completion=false
+ninja -C build
+DESTDIR="$1" ninja -C build install
+rm -rf "$1/usr/share/man"
