@@ -1,0 +1,12 @@
+x264
+libva
+libdrm
+alsa-lib
+freetype
+fontconfig
+fribidi
+zlib
+bzip2
+xz
+# openssl
+# nasm make

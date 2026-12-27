@@ -1,0 +1,21 @@
+#!/bin/sh -e
+./configure \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --enable-gpl \
+    --enable-version3 \
+    --disable-static \
+    --enable-shared \
+    --disable-debug \
+    --disable-doc \
+    --disable-libxcb \
+    --disable-xlib \
+    --enable-libx264 \
+    --enable-libfreetype \
+    --enable-libfontconfig \
+    --enable-libfribidi \
+    --enable-libdrm \
+    --enable-vaapi \
+    --enable-openssl
+make
+make DESTDIR="$1" install
