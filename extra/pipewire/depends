@@ -1,0 +1,6 @@
+alsa-lib
+dbus
+elogind
+libva
+# udev
+meson make
