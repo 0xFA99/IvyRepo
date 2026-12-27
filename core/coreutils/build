@@ -1,0 +1,11 @@
+#!/bin/sh -e
+FORCE_UNSAFE_CONFIGURE=1 ./configure \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --enable-no-install-program=kill,uptime \
+    --without-openssl
+make
+make DESTDIR="$1" install
+mkdir -p "$1/usr/sbin"
+mv -v "$1/usr/bin/chroot" "$1/usr/sbin/chroot"
+rm -rf "$1/usr/share/doc" "$1/usr/share/man" "$1/usr/share/info"
