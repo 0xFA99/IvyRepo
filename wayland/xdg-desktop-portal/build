@@ -1,0 +1,19 @@
+#!/bin/sh -e
+meson setup build \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --libexecdir=/usr/libexec \
+    --sysconfdir=/etc \
+    --buildtype=release \
+    -D systemd=disabled \
+    -D geoclue=disabled \
+    -D flatpak-interfaces=disabled \
+    -D docbook-docs=disabled \
+    -D man-pages=disabled \
+    -D libportal=disabled \
+    -D pytest=disabled \
+    -D sandboxed-image-validation=false \
+    -D installed-tests=false
+ninja -C build
+DESTDIR="$1" ninja -C build install
+rm -rf "$1/usr/share/doc" "$1/usr/share/man" "$1/usr/lib/systemd"
