@@ -1,0 +1,16 @@
+#!/bin/sh -e
+
+meson setup build \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --buildtype=release \
+    -D docs=disabled \
+    -D python=disabled \
+    -D icu=disabled \
+    -D zlib=disabled \
+    -D history=disabled \
+    -D readline=disabled
+
+ninja -C build
+DESTDIR="$1" ninja -C build install
+rm -rf "$1/usr/share/doc" "$1/usr/share/man" "$1/usr/share/gtk-doc"
