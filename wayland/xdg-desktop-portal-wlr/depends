@@ -3,7 +3,7 @@ inih
 wayland
 libdrm
 mesa
-# pipewire
-# elogind
+pipewire
+elogind
 wayland-protocols make
 meson make

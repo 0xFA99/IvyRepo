@@ -1,2 +1,4 @@
 freetype
+libpng
+zlib
 meson make

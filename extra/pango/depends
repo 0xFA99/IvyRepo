@@ -3,5 +3,5 @@ fribidi
 harfbuzz
 freetype
 fontconfig
-# glib
+glib
 meson make

@@ -1,6 +1,6 @@
 json-glib
 fuse3
-# glib
-# gdk-pixbuf
-# pipewire
+glib
+gdk-pixbuf
+pipewire
 meson make

@@ -1,7 +1,8 @@
 libcap
 acl
 dbus
+util-linux
 # linux-pam
-# udev
+udev
 gperf make
 meson make

@@ -1,4 +1,4 @@
 libevdev
 mtdev
-# udev
+udev
 meson make

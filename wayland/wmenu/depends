@@ -1,7 +1,7 @@
-# cairo
-# pango
-# glib
-# wayland
-# libxkbcommon
+cairo
+pango
+glib
+wayland
+libxkbcommon
 wayland-protocols make
-# meson make
+meson make

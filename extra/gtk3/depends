@@ -4,6 +4,9 @@ cairo
 pango
 wayland
 libxkbcommon
+fontconfig
+fribidi
+harfbuzz
 # libepoxy
 # at-spi2-core
 # gsettings-desktop-schemas

@@ -8,5 +8,5 @@ fribidi
 zlib
 bzip2
 xz
-# openssl
+openssl
 # nasm make

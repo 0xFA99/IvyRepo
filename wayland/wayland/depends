@@ -1,4 +1,4 @@
 expat
 libffi
-# libxml2
+libxml2
 meson make

@@ -1,5 +1,5 @@
 libffi
 pcre2
 zlib
-# util-linux
+util-linux
 meson make

@@ -3,5 +3,5 @@ zlib
 pixman
 freetype
 fontconfig
-# glib
+glib
 meson make

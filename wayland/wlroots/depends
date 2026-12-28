@@ -5,7 +5,7 @@ pixman
 seatd
 libdisplay-info
 libinput
-# mesa
-# udev
+mesa
+udev
 wayland-protocols make
 meson make

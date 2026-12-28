@@ -1,5 +1,5 @@
 xz
 zlib
 zstd
-# openssl
+openssl
 meson make

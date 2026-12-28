@@ -1,5 +1,5 @@
 zlib
 libpng
-# bzip2
+bzip2
 # harfbuzz (circular bootstrap)
 meson make

@@ -1,6 +1,6 @@
 xkeyboard-config
 wayland
-# libxml2
+libxml2
 wayland-protocols make
 bison make
 meson make

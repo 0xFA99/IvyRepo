@@ -1,5 +1,5 @@
-# libpng
-# pixman
-# wayland
-# wayland-protocols make
-# meson make
+libpng
+pixman
+wayland
+wayland-protocols make
+meson make

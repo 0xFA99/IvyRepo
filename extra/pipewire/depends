@@ -2,5 +2,9 @@ alsa-lib
 dbus
 elogind
 libva
-# udev
+glib
+openssl
+ncurses
+readline
+udev
 meson make
