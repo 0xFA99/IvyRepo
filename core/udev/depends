@@ -1,4 +1,5 @@
 acl
+kmod
 libcap
 util-linux
 openssl

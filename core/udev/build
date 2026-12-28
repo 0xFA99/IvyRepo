@@ -3,11 +3,17 @@
 # LFS SysVinit udev-from-systemd patches
 sed -e 's/GROUP="render"/GROUP="video"/' \
     -e 's/GROUP="sgx", //' \
+    -e 's/GROUP="clock", //' \
     -i rules.d/50-udev-default.rules.in
 
 sed -i '/systemd-sysctl/s/^/#/' rules.d/99-systemd.rules.in
 sed -e '/NETWORK_DIRS/s/systemd/udev/' \
     -i src/libsystemd/sd-network/network-util.h
+
+# Standalone binaries (link-udev-shared=false) do not link libsystemd-shared;
+# clear install_rpath so manual install leaves no Meson 'XXXX...' RUNPATH placeholder.
+sed -i "/'link_with' : link_with_static,/a\\                        'install_rpath' : ''," \
+    meson.build
 
 mkdir -p build
 cd build
@@ -63,6 +69,7 @@ install -m644 rules.d/*.rules ../rules.d/README "$1/usr/lib/udev/rules.d/"
 install -m644 $(find ../rules.d -maxdepth 1 -name '*.rules' ! -name '*power-switch*') \
     "$1/usr/lib/udev/rules.d/"
 rm -f \
+    "$1/usr/lib/udev/rules.d/60-tpm2-id.rules" \
     "$1/usr/lib/udev/rules.d/70-power-switch.rules" \
     "$1/usr/lib/udev/rules.d/70-uaccess.rules" \
     "$1/usr/lib/udev/rules.d/71-seat.rules" \
