@@ -1,0 +1,15 @@
+#!/bin/sh -e
+
+./configure \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --disable-static \
+    --disable-java \
+    --disable-native-java \
+    --disable-csharp
+
+make
+make DESTDIR="$1" install
+chmod 0755 "$1/usr/lib/preloadable_libintl.so"
+rm -f "$1/usr/lib/"*.la
+rm -rf "$1/usr/share/doc" "$1/usr/share/man" "$1/usr/share/info"
