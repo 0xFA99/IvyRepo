@@ -1,13 +1,17 @@
 #!/bin/sh -e
-./configure \
+meson setup build \
     --prefix=/usr \
     --libdir=/usr/lib \
     --sysconfdir=/etc \
     --localstatedir=/var \
-    --disable-docs \
-    --disable-static \
-    --disable-nls \
-    --disable-cache-build
-make
-make DESTDIR="$1" install
+    --buildtype=release \
+    -D doc=disabled \
+    -D nls=disabled \
+    -D tests=disabled \
+    -D cache-build=disabled \
+    -D xml-backend=expat \
+    -D fontations=disabled \
+    -D freetype=enabled
+ninja -C build
+DESTDIR="$1" ninja -C build install
 rm -rf "$1/usr/share/doc" "$1/usr/share/man"

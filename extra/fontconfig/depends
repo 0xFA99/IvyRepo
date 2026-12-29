@@ -2,3 +2,4 @@ freetype
 expat
 harfbuzz
 gperf make
+meson make
