@@ -3,6 +3,7 @@ meson setup build \
     --prefix=/usr \
     --libdir=/usr/lib \
     --buildtype=release \
+    --wrap-mode=nodownload \
     -D xft=disabled \
     -D cairo=enabled \
     -D fontconfig=enabled \
