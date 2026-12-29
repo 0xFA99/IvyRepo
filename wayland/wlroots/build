@@ -3,6 +3,7 @@ meson setup build \
     --prefix=/usr \
     --libdir=/usr/lib \
     --buildtype=release \
+    -D werror=false \
     -D backends=drm,libinput \
     -D renderers=gles2 \
     -D allocators=gbm,udmabuf \
