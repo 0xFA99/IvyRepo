@@ -114,6 +114,115 @@ if grep -q "codec->sample_fmts" src/frame-writer.cpp; then
 EOF
 fi
 
+# FFmpeg 9.x compatibility: attach hw_device_ctx before filter init (hwupload)
+if ! grep -q "HAVE_FILTERGRAPH_SEGMENT" src/frame-writer.cpp; then
+    patch -p1 << 'EOF'
+--- a/src/frame-writer.cpp
++++ b/src/frame-writer.cpp
+@@ -12,6 +12,7 @@
+ #include <gbm.h>
+ 
+ #define HAVE_CH_LAYOUT (LIBAVUTIL_VERSION_INT >= AV_VERSION_INT(57, 28, 100))
++#define HAVE_FILTERGRAPH_SEGMENT (LIBAVFILTER_VERSION_INT >= AV_VERSION_INT(9, 1, 100))
+ 
+ static const AVRational US_RATIONAL{1,1000000} ;
+ 
+@@ -385,6 +386,75 @@
+     // The 'out' of filter_graph is the input of the Sink buffer
+     //
+ 
++    std::cerr << "Using video filter: " << params.video_filter << std::endl;
++
++#if HAVE_FILTERGRAPH_SEGMENT
++    AVFilterGraphSegment *seg = NULL;
++    err = avfilter_graph_segment_parse(this->videoFilterGraph,
++        params.video_filter.c_str(), 0, &seg);
++    if (err < 0) {
++        std::cerr << "Failed to parse graph filter: " << averr(err) << std::endl;
++        exit(-1);
++    }
++
++    err = avfilter_graph_segment_create_filters(seg, 0);
++    if (err < 0) {
++        avfilter_graph_segment_free(&seg);
++        std::cerr << "Failed to create graph filters: " << averr(err) << std::endl;
++        exit(-1);
++    }
++
++    // Filters that create HW frames ('hwupload', 'hwmap', ...) need
++    // AVBufferRef in their hw_device_ctx before initialization.
++    if (this->hw_device_context) {
++        for (unsigned i = 0; i < this->videoFilterGraph->nb_filters; i++) {
++            if (!this->videoFilterGraph->filters[i]->hw_device_ctx) {
++                this->videoFilterGraph->filters[i]->hw_device_ctx =
++                    av_buffer_ref(this->hw_device_context);
++            }
++        }
++    }
++
++    AVFilterInOut *inputs  = NULL;
++    AVFilterInOut *outputs = NULL;
++    err = avfilter_graph_segment_apply(seg, 0, &inputs, &outputs);
++    avfilter_graph_segment_free(&seg);
++    if (err < 0) {
++        std::cerr << "Failed to apply graph filter: " << averr(err) << std::endl;
++        exit(-1);
++    }
++
++    bool linked_in = false;
++    for (AVFilterInOut *cur = inputs; cur; cur = cur->next) {
++        if (!linked_in && (!cur->name || strcmp(cur->name, "in") == 0)) {
++            err = avfilter_link(this->videoFilterSourceCtx, 0,
++                cur->filter_ctx, cur->pad_idx);
++            if (err < 0) {
++                std::cerr << "Failed to link filter input: " << averr(err) << std::endl;
++                exit(-1);
++            }
++            linked_in = true;
++        }
++    }
++
++    bool linked_out = false;
++    for (AVFilterInOut *cur = outputs; cur; cur = cur->next) {
++        if (!linked_out && (!cur->name || strcmp(cur->name, "out") == 0)) {
++            err = avfilter_link(cur->filter_ctx, cur->pad_idx,
++                this->videoFilterSinkCtx, 0);
++            if (err < 0) {
++                std::cerr << "Failed to link filter output: " << averr(err) << std::endl;
++                exit(-1);
++            }
++            linked_out = true;
++        }
++    }
++
++    if (!linked_in || !linked_out) {
++        std::cerr << "Failed to link filter graph source/sink" << std::endl;
++        exit(-1);
++    }
++#else
+     AVFilterInOut *outputs = avfilter_inout_alloc();
+     outputs->name       = av_strdup("in");
+     outputs->filter_ctx = this->videoFilterSourceCtx;
+@@ -402,8 +472,6 @@
+         exit(-1);
+     }
+ 
+-    std::cerr << "Using video filter: " << params.video_filter << std::endl;
+-
+     err = avfilter_graph_parse_ptr(this->videoFilterGraph,
+         params.video_filter.c_str(), &inputs, &outputs, NULL);
+     if (err < 0) {
+@@ -421,6 +489,7 @@
+                 av_buffer_ref(this->hw_device_context);
+         }
+     }
++#endif
+ 
+     err = avfilter_graph_config(this->videoFilterGraph, NULL);
+     if (err<0) {
+EOF
+fi
+
 meson setup build \
     --prefix=/usr \
     --libdir=/usr/lib \
