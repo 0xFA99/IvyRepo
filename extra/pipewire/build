@@ -6,7 +6,7 @@ meson setup build \
     --sysconfdir=/etc \
     --buildtype=release \
     -D session-managers=[] \
-    -D systemd=disabled \
+    -D libsystemd=disabled \
     -D systemd-system-service=disabled \
     -D systemd-user-service=disabled \
     -D logind=enabled \
