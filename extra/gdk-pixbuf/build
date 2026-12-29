@@ -6,10 +6,11 @@ meson setup build \
     -D png=enabled \
     -D jpeg=disabled \
     -D tiff=disabled \
+    -D glycin=disabled \
     -D others=enabled \
     -D builtin_loaders=png \
     -D introspection=disabled \
-    -D gtk_doc=false \
+    -D documentation=false \
     -D man=false \
     -D tests=false \
     -D installed_tests=false
